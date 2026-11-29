@@ -32,14 +32,6 @@ Reto/
   reportes/                                PDFs de las entregas (Etapa_2.pdf es la versión final) y descripción del reto
 ```
 
-## Autoría de los códigos
-
-| Archivo | Autor |
-|---|---|
-| `etapa1/anexo_monte_carlo.py`, `etapa2/01_modelo_distribuciones_ag_revenue.py` | Alan Robles Gracia |
-| `etapa2/02_value_share_multiobjetivo.py` (.ipynb), `etapa2/vsmo.py` | Ignacio Kume Kiyota |
-| `etapa2/riesgo_p5_cvar/03a…03d` | Landon Treviño |
-
 ## Cómo correr (desde la carpeta `Reto/`)
 
 ```bash
