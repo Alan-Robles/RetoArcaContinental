@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.DS_Store
+.ipynb_checkpoints/
+.venv/
+
+# Datos del socio formador (confidenciales): no se versionan
+data/*.csv
+# Archivos intermedios regenerables
+*.pkl

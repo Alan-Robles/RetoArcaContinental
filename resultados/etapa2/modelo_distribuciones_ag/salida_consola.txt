@@ -1,0 +1,135 @@
+Base: Revenue = 1,490.1 M | Volume = 12,700,428 UC | VS = 0.6021
+
+κ (UC desplazadas por cada 100 UC de cambio):
+       CAT_A  CAT_B  CAT_C  CAT_D  CAT_E  CAT_F  CAT_G  CAT_H  CAT_I  CAT_J
+CAT_A   0.00   1.17   0.43   1.24   0.64    0.0   0.30   0.09   0.04   0.03
+CAT_B   6.20   0.00   0.96   3.45   1.82    0.0   0.24   1.26   1.20   0.02
+CAT_C  10.31   0.61   0.00  14.50   0.17    0.0   1.01   0.14   0.25   0.04
+CAT_D   6.01   1.99  21.46   0.00   0.35    0.0   0.37   0.76   0.27   0.19
+CAT_E   6.82   2.26   6.96  66.22   0.00    0.0   0.37   0.89   0.32   0.22
+CAT_F   0.00   0.00   0.00   0.00   0.00    0.0   0.00   0.00   0.00   0.00
+CAT_G   4.26   0.61   3.17   2.13   0.59    0.0   0.00   0.99   0.30   0.29
+CAT_H   1.81   1.20   0.30   5.33   2.19    0.0   0.30   0.00  23.54   0.78
+CAT_I   0.29   0.80   0.30   6.20   2.39    0.0   0.25  36.84   0.00   0.42
+CAT_J   1.59   0.20   0.87   1.81   0.64    0.0   0.54   3.44   1.17   0.00
+
+ω (ponderación de competencia):
+       CAT_A  CAT_B  CAT_C  CAT_D  CAT_E  CAT_F  CAT_G  CAT_H  CAT_I  CAT_J
+CAT_A  0.000  0.296  0.108  0.316  0.162    0.0  0.077  0.022  0.011  0.007
+CAT_B  0.409  0.000  0.063  0.228  0.120    0.0  0.016  0.083  0.079  0.001
+CAT_C  0.381  0.022  0.000  0.536  0.006    0.0  0.038  0.005  0.009  0.002
+CAT_D  0.192  0.063  0.684  0.000  0.011    0.0  0.012  0.024  0.009  0.006
+CAT_E  0.081  0.027  0.083  0.788  0.000    0.0  0.004  0.011  0.004  0.003
+CAT_F  0.000  0.000  0.000  0.000  0.000    0.0  0.000  0.000  0.000  0.000
+CAT_G  0.345  0.049  0.257  0.172  0.048    0.0  0.000  0.081  0.025  0.023
+CAT_H  0.051  0.034  0.008  0.150  0.062    0.0  0.008  0.000  0.664  0.022
+CAT_I  0.006  0.017  0.006  0.131  0.050    0.0  0.005  0.776  0.000  0.009
+CAT_J  0.155  0.020  0.085  0.177  0.062    0.0  0.053  0.335  0.114  0.000
+CAT_A: κ total = 3.94 | prioridad: CAT_D (0.32, Alta), CAT_B (0.30, Alta), CAT_E (0.16, Media)
+CAT_B: κ total = 15.16 | prioridad: CAT_A (0.41, Alta), CAT_D (0.23, Media), CAT_E (0.12, Media)
+CAT_C: κ total = 27.05 | prioridad: CAT_D (0.54, Alta), CAT_A (0.38, Alta), CAT_G (0.04, Baja)
+CAT_D: κ total = 31.39 | prioridad: CAT_C (0.68, Alta), CAT_A (0.19, Media), CAT_B (0.06, Baja)
+CAT_E: κ total = 84.06 | prioridad: CAT_D (0.79, Alta), CAT_C (0.08, Baja), CAT_A (0.08, Baja)
+CAT_F: κ total = 0.00 | prioridad: sin transferencias
+CAT_G: κ total = 12.34 | prioridad: CAT_A (0.35, Alta), CAT_C (0.26, Alta), CAT_D (0.17, Media)
+CAT_H: κ total = 35.45 | prioridad: CAT_I (0.66, Alta), CAT_D (0.15, Media), CAT_E (0.06, Baja)
+CAT_I: κ total = 47.49 | prioridad: CAT_H (0.78, Alta), CAT_D (0.13, Media), CAT_E (0.05, Baja)
+CAT_J: κ total = 10.26 | prioridad: CAT_H (0.33, Alta), CAT_D (0.18, Media), CAT_A (0.16, Media)
+
+WPI aleatorio (exacto): media = 2.516 %, desv. = 0.501 pp
+WPI muestral: media = 2.516, sd = 0.500, asimetría = 0.366, curtosis exceso = 0.240
+Revenue muestral: media = 1,501.33 M, sd = 3.46 M, asimetría = -0.095, curtosis exceso = -0.091
+Volume muestral: media = 12,481,829, sd = 59,788 | VS medio = 0.6006
+Correlación WPI–Revenue = 0.409 | WPI–Volume = -0.866
+KS normal (n=5000) WPI p = 0.007 | Revenue p = 0.696
+
+Probabilidad de factibilidad de un portafolio aleatorio:
+W = 0 %: exacta = 8.711e-05 | normal = 1.247e-03 | MC = 9.000e-05 | log10 combinaciones factibles ≈ 42.7 | Revenue medio factible = 1,493.9 M
+W = 1 %: exacta = 1.485e-01 | normal = 1.504e-01 | MC = 1.466e-01 | log10 combinaciones factibles ≈ 45.9 | Revenue medio factible = 1,498.6 M
+W = 2 %: exacta = 6.893e-01 | normal = 6.812e-01 | MC = 6.905e-01 | log10 combinaciones factibles ≈ 46.6 | Revenue medio factible = 1,501.5 M
+W = 3 %: exacta = 1.581e-01 | normal = 1.656e-01 | MC = 1.579e-01 | log10 combinaciones factibles ≈ 46.0 | Revenue medio factible = 1,503.2 M
+W = 4 %: exacta = 4.964e-03 | normal = 1.536e-03 | MC = 4.870e-03 | log10 combinaciones factibles ≈ 44.5 | Revenue medio factible = 1,502.6 M
+W = 5 %: exacta = 1.348e-05 | normal = 3.614e-07 | MC = 5.000e-06 | log10 combinaciones factibles ≈ 41.9 | Revenue medio factible = 1,504.0 M
+W = 6 %: exacta = 4.337e-10 | normal = 1.827e-12 | MC = 0.000e+00 | log10 combinaciones factibles ≈ 37.4 | Revenue medio factible = nan M
+W = 7 %: exacta = 4.442e-22 | normal = 0.000e+00 | MC = 0.000e+00 | log10 combinaciones factibles ≈ 25.4 | Revenue medio factible = nan M
+Histograma WPI (0.5 pp): {'0.0': np.float64(0.0), '0.5': np.float64(0.01), '1.0': np.float64(1.14), '1.5': np.float64(13.52), '2.0': np.float64(36.35), '2.5': np.float64(32.7), '3.0': np.float64(12.86), '3.5': np.float64(2.94), '4.0': np.float64(0.45), '4.5': np.float64(0.04), '5.0': np.float64(0.0), '5.5': np.float64(0.0), '6.0': np.float64(0.0), '6.5': np.float64(0.0), '7.0': np.float64(0.0)}
+
+Modelo PE – máximo Revenue por WPI objetivo:
+Running HiGHS 1.16.0 (git hash: f3f113d): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+W = 0 %: Optimal | R = 1,504.26 M (+0.95 %) | V = 12,654,618 (-0.36 %) | VS = 0.6025 | WPI = 1.00 % | t = 0.09 s
+W = 1 %: Optimal | R = 1,512.56 M (+1.51 %) | V = 12,592,800 (-0.85 %) | VS = 0.6030 | WPI = 2.00 % | t = 0.46 s
+W = 2 %: Optimal | R = 1,517.38 M (+1.83 %) | V = 12,507,392 (-1.52 %) | VS = 0.6026 | WPI = 3.00 % | t = 1.38 s
+W = 3 %: Optimal | R = 1,520.80 M (+2.06 %) | V = 12,387,989 (-2.46 %) | VS = 0.6017 | WPI = 4.00 % | t = 1.66 s
+W = 4 %: Optimal | R = 1,521.62 M (+2.12 %) | V = 12,333,329 (-2.89 %) | VS = 0.6011 | WPI = 4.61 % | t = 0.37 s
+W = 5 %: Optimal | R = 1,521.47 M (+2.11 %) | V = 12,258,842 (-3.48 %) | VS = 0.6002 | WPI = 5.00 % | t = 0.38 s
+
+Modelo PE – máximo Volume por WPI objetivo:
+W = 0 %: R = 1,493.81 M | V = 12,704,757 (+0.03 %) | VS = 0.6024 | WPI = 0.27 %
+W = 1 %: R = 1,500.72 M | V = 12,689,328 (-0.09 %) | VS = 0.6028 | WPI = 1.00 %
+W = 2 %: R = 1,506.15 M | V = 12,638,451 (-0.49 %) | VS = 0.6025 | WPI = 2.00 %
+W = 3 %: R = 1,510.34 M | V = 12,565,773 (-1.06 %) | VS = 0.6017 | WPI = 3.00 %
+W = 4 %: R = 1,511.55 M | V = 12,474,534 (-1.78 %) | VS = 0.6014 | WPI = 4.00 %
+W = 5 %: R = 1,511.98 M | V = 12,363,901 (-2.65 %) | VS = 0.6008 | WPI = 5.00 %
+
+Efecto del término de competencia (λ_C = 1) sobre la solución de máximo Revenue:
+W = 0 %: grupos que cambian = 5 | R = 1,504.00 M | CC = 0.105 M (vs 0.667 M)
+W = 1 %: grupos que cambian = 5 | R = 1,512.56 M | CC = 0.765 M (vs 0.766 M)
+W = 2 %: grupos que cambian = 8 | R = 1,517.37 M | CC = 0.879 M (vs 1.009 M)
+W = 3 %: grupos que cambian = 12 | R = 1,520.60 M | CC = 1.140 M (vs 1.427 M)
+W = 4 %: grupos que cambian = 3 | R = 1,521.60 M | CC = 1.533 M (vs 1.578 M)
+W = 5 %: grupos que cambian = 8 | R = 1,520.72 M | CC = 1.668 M (vs 3.128 M)
+
+Detección de infactibilidad (modelo elástico, distancia mínima a la ventana en pp):
+W = 6 % [solo WPI]: distancia = 0.000 pp | WPI más cercano = 6.04 % | factible
+W = 7 % [solo WPI]: distancia = 0.000 pp | WPI más cercano = 7.00 % | factible
+W = 7.5 % [solo WPI]: distancia = 0.189 pp | WPI más cercano = 7.31 % | INFACTIBLE
+W = 8 % [solo WPI]: distancia = 0.689 pp | WPI más cercano = 7.31 % | INFACTIBLE
+W = 9 % [solo WPI]: distancia = 1.689 pp | WPI más cercano = 7.31 % | INFACTIBLE
+W = 3 % [pérdida de volumen ≤ 1 %]: distancia = 0.090 pp | WPI más cercano = 2.91 % | INFACTIBLE
+W = 4 % [pérdida de volumen ≤ 1 %]: distancia = 1.090 pp | WPI más cercano = 2.91 % | INFACTIBLE
+W = 5 % [pérdida de volumen ≤ 1 %]: distancia = 2.090 pp | WPI más cercano = 2.91 % | INFACTIBLE
+W = 2 % [pérdida de volumen ≤ 0.5 %, δ = 0.25]: distancia = 0.000 pp | WPI más cercano = 2.00 % | factible
+W = 3 % [pérdida de volumen ≤ 0.5 %, δ = 0.25]: distancia = 0.973 pp | WPI más cercano = 2.03 % | INFACTIBLE
+
+Algoritmos genéticos (10 corridas por objetivo, población 100, 300 generaciones):
+/Users/alanrobles/Documents/ALAN/TEC/Semestre 5/MA2004B/Reto/etapa2/01_modelo_distribuciones_ag_revenue.py:376: RuntimeWarning: Mean of empty slice
+  f"brecha media = {np.nanmean(gap):.3f} % | brecha máx = {np.nanmax(gap):.3f} % | t medio = {np.mean(tiempos):.1f} s")
+/Users/alanrobles/Documents/ALAN/TEC/Semestre 5/MA2004B/Reto/etapa2/01_modelo_distribuciones_ag_revenue.py:376: RuntimeWarning: All-NaN slice encountered
+  f"brecha media = {np.nanmean(gap):.3f} % | brecha máx = {np.nanmax(gap):.3f} % | t medio = {np.mean(tiempos):.1f} s")
+W = 0 % | base      | factibles = 0/10 | R medio = nan M | mejor = nan M | brecha media = nan % | brecha máx = nan % | t medio = 0.5 s
+W = 0 % | propuesto | factibles = 10/10 | R medio = 1,503.95 M | mejor = 1,504.19 M | brecha media = 0.021 % | brecha máx = 0.032 % | t medio = 1.8 s
+W = 1 % | base      | factibles = 10/10 | R medio = 1,511.87 M | mejor = 1,512.15 M | brecha media = 0.046 % | brecha máx = 0.062 % | t medio = 0.5 s
+W = 1 % | propuesto | factibles = 10/10 | R medio = 1,512.39 M | mejor = 1,512.52 M | brecha media = 0.012 % | brecha máx = 0.025 % | t medio = 1.5 s
+W = 2 % | base      | factibles = 10/10 | R medio = 1,516.84 M | mejor = 1,517.03 M | brecha media = 0.035 % | brecha máx = 0.050 % | t medio = 0.5 s
+W = 2 % | propuesto | factibles = 10/10 | R medio = 1,517.12 M | mejor = 1,517.36 M | brecha media = 0.017 % | brecha máx = 0.031 % | t medio = 1.5 s
+W = 3 % | base      | factibles = 10/10 | R medio = 1,520.39 M | mejor = 1,520.67 M | brecha media = 0.027 % | brecha máx = 0.045 % | t medio = 0.5 s
+W = 3 % | propuesto | factibles = 10/10 | R medio = 1,520.48 M | mejor = 1,520.79 M | brecha media = 0.021 % | brecha máx = 0.030 % | t medio = 1.4 s
+W = 4 % | base      | factibles = 10/10 | R medio = 1,521.35 M | mejor = 1,521.61 M | brecha media = 0.018 % | brecha máx = 0.054 % | t medio = 0.5 s
+W = 4 % | propuesto | factibles = 10/10 | R medio = 1,521.62 M | mejor = 1,521.62 M | brecha media = 0.000 % | brecha máx = 0.000 % | t medio = 0.7 s
+W = 5 % | base      | factibles = 10/10 | R medio = 1,518.18 M | mejor = 1,521.00 M | brecha media = 0.216 % | brecha máx = 0.581 % | t medio = 0.5 s
+W = 5 % | propuesto | factibles = 10/10 | R medio = 1,521.43 M | mejor = 1,521.47 M | brecha media = 0.003 % | brecha máx = 0.025 % | t medio = 1.4 s
+
+Prueba de Mann-Whitney (Revenue propuesto > base), por objetivo:
+W = 0 %: no comparable (base sin corridas factibles)
+W = 1 %: p = 0.0001
+W = 2 %: p = 0.0002
+W = 3 %: p = 0.3388
+W = 4 %: p = 0.0000
+W = 5 %: p = 0.0001
+
+Monte Carlo sobre las soluciones óptimas de Revenue:
+W = 0 %: E[R] = 1,504.26 M ± 0.003 | sd = 0.15 M | P5 = 1,504.0 M | E[V] = 12,654,582 | P(R < base) = 0.0000
+W = 1 %: E[R] = 1,512.56 M ± 0.019 | sd = 0.98 M | P5 = 1,510.9 M | E[V] = 12,592,755 | P(R < base) = 0.0000
+W = 2 %: E[R] = 1,517.38 M ± 0.047 | sd = 2.38 M | P5 = 1,513.4 M | E[V] = 12,507,358 | P(R < base) = 0.0000
+W = 3 %: E[R] = 1,520.80 M ± 0.075 | sd = 3.83 M | P5 = 1,514.5 M | E[V] = 12,388,005 | P(R < base) = 0.0000
+W = 4 %: E[R] = 1,521.62 M ± 0.101 | sd = 5.17 M | P5 = 1,513.1 M | E[V] = 12,333,374 | P(R < base) = 0.0000
+W = 5 %: E[R] = 1,521.49 M ± 0.107 | sd = 5.47 M | P5 = 1,512.5 M | E[V] = 12,259,032 | P(R < base) = 0.0000
+
+Vectores óptimos (orden fijo de GRUPOS):
+W = 0 %: [183, 0, 0, 0, 0, 16, 250, 0, 0, 289, 0, 0, 8, 2, 0, 5, 0, 0, 0, 1, 0, 0]
+W = 1 %: [326, 2, 9, 113, 18, 16, 393, 1, 20, 366, 1, 45, 325, 2, 0, 5, 0, 0, 0, 3, 0, 1]
+W = 2 %: [413, 2, 9, 442, 18, 84, 393, 1, 20, 417, 0, 46, 388, 2, 0, 18, 0, 0, 0, 91, 0, 3]
+W = 3 %: [451, 154, 44, 641, 582, 111, 420, 78, 87, 436, 1, 49, 388, 28, 3, 61, 0, 0, 0, 314, 0, 3]
+W = 4 %: [451, 619, 44, 676, 582, 111, 420, 704, 110, 456, 2, 49, 388, 96, 3, 61, 0, 0, 0, 351, 0, 3]
+W = 5 %: [451, 630, 44, 676, 627, 111, 420, 704, 110, 456, 15, 49, 388, 367, 42, 121, 0, 0, 0, 351, 0, 3]

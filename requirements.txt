@@ -1,0 +1,6 @@
+pandas>=2.0
+numpy>=1.24
+scipy>=1.11        # scipy.optimize.milp (HiGHS) en riesgo_p5_cvar/
+pulp==2.9.0        # modelo entero de 01_ (solver HiGHS)
+highspy>=1.7       # HiGHS para PuLP y para vsmo.py
+matplotlib>=3.7    # figuras de 02_
