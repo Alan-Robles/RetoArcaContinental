@@ -8,3 +8,6 @@ __pycache__/
 data/*.csv
 # Archivos intermedios regenerables
 *.pkl
+# Clave de la tabla cifrada del entregable web (se carga en Vercel como DATA_KEY)
+app/.clave_datos
+.vercel/

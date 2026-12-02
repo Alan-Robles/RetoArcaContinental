@@ -31,6 +31,7 @@ Reto/
     riesgo_p5_cvar/03a…03d_*.py              Secc. 3.6, criterios P5 y CVaR (Tabla 7b)
   resultados/                              salidas generadas; soluciones_finales.csv = vectores e indicadores por propuesta y WPI
   reportes/                                PDFs de las entregas (Etapa_2.pdf es la versión final) y descripción del reto
+  app/                                     entregable web (Vercel): simulador interactivo; ver app/LEEME.md
 ```
 
 ## Notebook principal
@@ -40,6 +41,14 @@ modelo exacto y elástico, AG base contra propuesto, Value Share (Dinkelbach), m
 soluciones finales** (`resultados/soluciones_finales.csv`): para cada WPI objetivo de 0 % a 5 % y cada una de las ocho
 propuestas, el vector de escenarios, WPI obtenido, Revenue, Volume, Value Share y si cumple la ventana. Las secciones 8 y 9
 leen los resultados de `02_` y `riesgo_p5_cvar/`; con `RECALCULAR = True` los vuelve a generar (≈ 1 h).
+
+## Entregable web (`app/`)
+
+Página interactiva desplegada en Vercel que usa los modelos del repositorio como back end (funciones de Python con
+numpy + highspy): simulador de recomendación para cualquier WPI objetivo, diagnóstico elástico cuando no hay solución,
+detalle por grupo, comparación en vivo AG base vs AG propuesto vs modelo exacto, riesgo por Monte Carlo y frente de
+Pareto con compromiso de Tchebycheff. La tabla agregada grupo-escenario va cifrada (`app/api/_datos.enc`); la clave
+no se versiona. Instrucciones en `app/LEEME.md`.
 
 ## Cómo correr (desde la carpeta `Reto/`)
 

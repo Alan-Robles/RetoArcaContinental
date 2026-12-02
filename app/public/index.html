@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Optimizador de precios por escenario · Reto MA2004B</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="barra">
+  <div class="contenedor barra-int">
+    <a class="marca" href="#inicio"><span class="punto"></span>Optimizador de precios</a>
+    <nav>
+      <a href="#simulador">Simulador</a>
+      <a href="#detalle">Detalle</a>
+      <a href="#comparacion">Base vs propuesta</a>
+      <a href="#riesgo">Riesgo</a>
+      <a href="#pareto">Pareto</a>
+      <a href="#metodologia">Metodología</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- 1. Portada -->
+  <section id="inicio" class="portada">
+    <div class="contenedor">
+      <p class="etiqueta">Reto Arca Continental · MA2004B Optimización Estocástica · Tec de Monterrey</p>
+      <h1>Elegir el escenario de precio correcto en cada territorio y categoría,<br><span class="acento">con garantía de óptimo.</span></h1>
+      <p class="sub">Para un incremento de precio objetivo (WPI), la herramienta elige uno de los escenarios simulados en cada uno de los 22 grupos territorio-categoría y maximiza Revenue, Volume o Value Share. Si el objetivo no es alcanzable, explica por qué y cuál es el más cercano.</p>
+      <div class="cifras" id="cifras">
+        <div class="cifra"><span class="num" id="c-grupos">22</span><span class="txt">grupos territorio-categoría</span></div>
+        <div class="cifra"><span class="num" id="c-esc">6,535</span><span class="txt">escenarios simulados</span></div>
+        <div class="cifra"><span class="num" id="c-comb">10<sup>46.8</sup></span><span class="txt">combinaciones posibles</span></div>
+        <div class="cifra"><span class="num">&lt; 3 s</span><span class="txt">para el óptimo exacto</span></div>
+      </div>
+      <a class="boton primario grande" href="#simulador">Probar el simulador</a>
+    </div>
+  </section>
+
+  <!-- 2. Simulador -->
+  <section id="simulador" class="seccion">
+    <div class="contenedor">
+      <div class="encabezado">
+        <span class="paso">01</span>
+        <div>
+          <h2>Simulador de recomendación</h2>
+          <p>Define el objetivo de precio y el criterio; el modelo exacto devuelve el portafolio óptimo de escenarios.</p>
+        </div>
+      </div>
+      <div class="sim">
+        <form class="panel controles" id="form-sim" autocomplete="off">
+          <div class="campo">
+            <div class="fila-etq"><label for="wpi">WPI objetivo</label><output id="wpi-out">3.0 %</output></div>
+            <input type="range" id="wpi" min="0" max="9" step="0.01" value="3">
+            <div class="escala"><span>0 %</span><span>alcanzable hasta <b id="wpi-max">7.31 %</b></span><span>9 %</span></div>
+          </div>
+          <div class="campo">
+            <div class="fila-etq"><label for="delta">Amplitud de la ventana δ</label><output id="delta-out">1.0 pp</output></div>
+            <input type="range" id="delta" min="0.1" max="2" step="0.05" value="1">
+            <p class="ayuda" id="ventana-txt">El WPI obtenido debe quedar entre 3.0 % y 4.0 %.</p>
+          </div>
+          <div class="campo">
+            <span class="lbl">Criterio</span>
+            <div class="segmentos" role="radiogroup" id="objetivo">
+              <label><input type="radio" name="obj" value="R" checked><span>Revenue</span></label>
+              <label><input type="radio" name="obj" value="V"><span>Volume</span></label>
+              <label><input type="radio" name="obj" value="VS"><span>Value Share</span></label>
+              <label><input type="radio" name="obj" value="equilibrio"><span>Equilibrio</span></label>
+              <label><input type="radio" name="obj" value="P5"><span>Menor riesgo</span></label>
+            </div>
+            <p class="ayuda" id="obj-ayuda"></p>
+          </div>
+          <div class="campo" id="campo-peso" hidden>
+            <div class="fila-etq"><label for="peso">Peso de Revenue frente a Volume</label><output id="peso-out">50 / 50</output></div>
+            <input type="range" id="peso" min="0" max="1" step="0.05" value="0.5">
+          </div>
+          <details class="avanzado">
+            <summary>Restricciones de negocio</summary>
+            <label class="check"><input type="checkbox" id="usa-vol"> Limitar la pérdida de volumen a
+              <input type="number" id="perdida" min="0" max="20" step="0.1" value="1" class="num-in"> %</label>
+            <label class="check"><input type="checkbox" id="vs-base"> Conservar el Value Share actual (≥ base)</label>
+            <div class="campo" id="campo-lam">
+              <div class="fila-etq"><label for="lam">Penalización por canibalización λ<sub>C</sub></label><output id="lam-out">0</output></div>
+              <input type="range" id="lam" min="0" max="5" step="0.5" value="0">
+              <p class="ayuda">Resta al Revenue el volumen que el cambio de precio desplaza hacia otras categorías del portafolio (aplica a Revenue, Value Share y Equilibrio).</p>
+            </div>
+          </details>
+          <button class="boton primario ancho" type="submit" id="btn-sim">Calcular recomendación</button>
+        </form>
+
+        <div class="resultado" id="res-sim" aria-live="polite">
+          <div class="vacio">Ajusta los parámetros y presiona <b>Calcular recomendación</b>.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Detalle por grupo -->
+  <section id="detalle" class="seccion alterna">
+    <div class="contenedor">
+      <div class="encabezado">
+        <span class="paso">02</span>
+        <div>
+          <h2>¿De dónde sale la recomendación?</h2>
+          <p>Escenario elegido en cada grupo, su aporte al WPI y el cambio de Revenue y Volume contra la situación actual.</p>
+        </div>
+      </div>
+      <div class="panel" id="tabla-detalle"><div class="vacio">Primero calcula una recomendación.</div></div>
+    </div>
+  </section>
+
+  <!-- 4. Base vs propuesta -->
+  <section id="comparacion" class="seccion">
+    <div class="contenedor">
+      <div class="encabezado">
+        <span class="paso">03</span>
+        <div>
+          <h2>Herramienta actual vs nuestra propuesta</h2>
+          <p>Se corren en vivo, para el mismo WPI y criterio Revenue, el algoritmo genético con penalización binaria (como la solución base), nuestro algoritmo genético con penalización adaptativa y reparación, y el modelo exacto.</p>
+        </div>
+      </div>
+      <div class="panel barra-ctrl">
+        <div class="campo en-linea">
+          <label for="cmp-wpi">WPI objetivo</label>
+          <select id="cmp-wpi">
+            <option value="0" selected>0 %</option><option value="1">1 %</option><option value="2">2 %</option>
+            <option value="3">3 %</option><option value="4">4 %</option><option value="5">5 %</option>
+          </select>
+        </div>
+        <div class="campo en-linea">
+          <label for="cmp-corridas">Corridas por algoritmo</label>
+          <select id="cmp-corridas"><option>1</option><option selected>3</option><option>5</option></select>
+        </div>
+        <button class="boton primario" id="btn-cmp">Correr comparación</button>
+        <span class="nota">Población 100, 300 generaciones. Tarda unos segundos.</span>
+      </div>
+      <div id="res-cmp"></div>
+    </div>
+  </section>
+
+  <!-- 5. Riesgo -->
+  <section id="riesgo" class="seccion alterna">
+    <div class="contenedor">
+      <div class="encabezado">
+        <span class="paso">04</span>
+        <div>
+          <h2>¿Qué tan segura es la recomendación?</h2>
+          <p>La elasticidad real puede diferir de la simulada. Se perturba la respuesta de cada grupo con λ<sub>g</sub> ~ N(1, σ) y se simulan 10,000 escenarios de demanda, con los mismos números aleatorios para cada solución.</p>
+        </div>
+      </div>
+      <div class="panel barra-ctrl">
+        <div class="campo en-linea ancho-desliz">
+          <div class="fila-etq"><label for="sigma">Incertidumbre σ</label><output id="sigma-out">0.30</output></div>
+          <input type="range" id="sigma" min="0.05" max="0.6" step="0.05" value="0.3">
+        </div>
+        <div class="campo en-linea">
+          <label for="riesgo-vs">Comparar contra</label>
+          <select id="riesgo-vs"><option value="maxR" selected>Máximo Revenue (mismo WPI)</option><option value="no">Sin comparación</option></select>
+        </div>
+        <button class="boton secundario" id="btn-riesgo">Simular</button>
+      </div>
+      <div id="res-riesgo"><div class="panel"><div class="vacio">Primero calcula una recomendación.</div></div></div>
+    </div>
+  </section>
+
+  <!-- 6. Pareto -->
+  <section id="pareto" class="seccion">
+    <div class="contenedor">
+      <div class="encabezado">
+        <span class="paso">05</span>
+        <div>
+          <h2>Frente de Pareto: Revenue, Volume y Value Share</h2>
+          <p>Ninguna solución del frente puede mejorar un indicador sin empeorar otro. Mueve los pesos y la solución de compromiso (Tchebycheff) se recalcula al instante.</p>
+        </div>
+      </div>
+      <div class="pareto">
+        <div class="panel controles">
+          <div class="campo">
+            <label for="par-wpi" class="lbl">WPI objetivo</label>
+            <select id="par-wpi">
+              <option value="0">0 %</option><option value="1">1 %</option><option value="2">2 %</option>
+              <option value="3" selected>3 %</option><option value="4">4 %</option><option value="5">5 %</option>
+            </select>
+          </div>
+          <div class="campo"><div class="fila-etq"><label for="pw-r">Revenue</label><output id="pw-r-out">1</output></div><input type="range" id="pw-r" min="0" max="3" step="0.25" value="1"></div>
+          <div class="campo"><div class="fila-etq"><label for="pw-v">Volume</label><output id="pw-v-out">1</output></div><input type="range" id="pw-v" min="0" max="3" step="0.25" value="1"></div>
+          <div class="campo"><div class="fila-etq"><label for="pw-s">Value Share</label><output id="pw-s-out">1</output></div><input type="range" id="pw-s" min="0" max="3" step="0.25" value="1"></div>
+          <div id="par-sel"></div>
+        </div>
+        <div class="panel grafica" id="graf-pareto"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Metodología -->
+  <section id="metodologia" class="seccion alterna">
+    <div class="contenedor">
+      <div class="encabezado">
+        <span class="paso">06</span>
+        <div>
+          <h2>Metodología</h2>
+          <p>Todos los cálculos de esta página usan el código del repositorio del equipo.</p>
+        </div>
+      </div>
+      <div class="metodos">
+        <article class="metodo"><h3>Modelo exacto</h3><p>Programa entero binario de elección múltiple: un escenario por grupo y el WPI ponderado por Revenue dentro de [W, W + δ]. Se resuelve con HiGHS hasta optimalidad.</p></article>
+        <article class="metodo"><h3>Value Share</h3><p>El Value Share es un cociente (Revenue propio / Revenue de mercado); se maximiza con el algoritmo de Dinkelbach, que converge en 2 o 3 modelos lineales enteros.</p></article>
+        <article class="metodo"><h3>Diagnóstico de infactibilidad</h3><p>Un modelo elástico minimiza cuánto hay que relajar la ventana; indica el WPI alcanzable más cercano con las restricciones elegidas.</p></article>
+        <article class="metodo"><h3>Algoritmo genético propuesto</h3><p>Penalización continua y adaptativa, mutación por vecindad en el orden del WPI, reparación voraz y búsqueda local. La versión base descarta toda solución fuera de la ventana.</p></article>
+        <article class="metodo"><h3>Riesgo</h3><p>Monte Carlo con λ<sub>g</sub> ~ N(1, σ). Percentil 5 = μ − 1.645σ y CVaR 5 % = μ − 2.063σ; la solución de menor riesgo se obtiene con un barrido lagrangiano μ − θσ².</p></article>
+        <article class="metodo"><h3>Multiobjetivo</h3><p>Frente exacto por ε-restricción unido al de NSGA-II con dominancia restringida; la solución de compromiso minimiza la distancia de Tchebycheff ponderada al ideal.</p></article>
+      </div>
+      <div class="enlaces">
+        <a class="boton secundario" href="https://github.com/Alan-Robles/RetoArcaContinental" target="_blank" rel="noopener">Repositorio en GitHub</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="contenedor">
+    <p>Proyecto académico del curso MA2004B (Tec de Monterrey) para el reto propuesto por Arca Continental. No es una herramienta oficial de Arca Continental. Las cifras provienen de los escenarios simulados entregados para el reto.</p>
+  </div>
+</footer>
+
+<div class="tooltip" id="tooltip" role="tooltip" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>

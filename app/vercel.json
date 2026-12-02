@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "api/calcular.py": {
+      "maxDuration": 60,
+      "memory": 1024,
+      "includeFiles": "api/_datos.enc"
+    }
+  },
+  "headers": [
+    { "source": "/(.*)", "headers": [ { "key": "X-Robots-Tag", "value": "noindex, nofollow" } ] }
+  ]
+}
