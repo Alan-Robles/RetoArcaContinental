@@ -20,6 +20,7 @@ Situación base: Revenue 1,490.10 M MXN, Volume 12,700,428 UC, Value Share 0.602
 ```
 Reto/
   README.md, requirements.txt
+  RetoArcaContinental.ipynb               notebook de principio a fin (datos → soluciones finales)
   data/                                   CSV del socio formador (no versionados; ver data/LEEME.md)
   etapa1/anexo_monte_carlo.py             Etapa 1, Sección 10 (Tablas 15–17)
   etapa2/
@@ -28,9 +29,17 @@ Reto/
     02_value_share_multiobjetivo.ipynb       versión notebook del anterior
     vsmo.py                                  módulo de modelos/algoritmos que usa 02_
     riesgo_p5_cvar/03a…03d_*.py              Secc. 3.6, criterios P5 y CVaR (Tabla 7b)
-  resultados/                              salidas generadas (CSV, PNG, logs)
+  resultados/                              salidas generadas; soluciones_finales.csv = vectores e indicadores por propuesta y WPI
   reportes/                                PDFs de las entregas (Etapa_2.pdf es la versión final) y descripción del reto
 ```
+
+## Notebook principal
+
+`RetoArcaContinental.ipynb` recorre el proceso completo que pide la guía del reto: lectura de datos, WPI, distribuciones,
+modelo exacto y elástico, AG base contra propuesto, Value Share (Dinkelbach), multiobjetivo, P5/CVaR y la **tabla de
+soluciones finales** (`resultados/soluciones_finales.csv`): para cada WPI objetivo de 0 % a 5 % y cada una de las ocho
+propuestas, el vector de escenarios, WPI obtenido, Revenue, Volume, Value Share y si cumple la ventana. Las secciones 8 y 9
+leen los resultados de `02_` y `riesgo_p5_cvar/`; con `RECALCULAR = True` los vuelve a generar (≈ 1 h).
 
 ## Cómo correr (desde la carpeta `Reto/`)
 
