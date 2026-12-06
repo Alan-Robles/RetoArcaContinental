@@ -1,0 +1,198 @@
+==========================================================================================
+E0. AMBIENTE DE CÓMPUTO
+==========================================================================================
+Sistema operativo : macOS-15.6.1-arm64-arm-64bit
+Procesador        : arm | núcleos lógicos = 8
+Python 3.9.6 | numpy 2.0.2 | pandas 2.3.3 | HiGHS 1.16.1 | matplotlib 3.9.4
+
+==========================================================================================
+CARACTERÍSTICAS DE LAS INSTANCIAS
+==========================================================================================
+I1: Territorio TERR_F (7 categorías) | T = 1 | C = 7 | G = 7 | productos = 38 (optimizados 37) | escenarios = 615 | esc/grupo = 87.9 | esc/categoría = 87.9 | WPI alcanzable = [0.00, 9.30] % | 10^10.5 combinaciones
+I2: Territorios TERR_A–TERR_E (categorías A–C) | T = 5 | C = 3 | G = 15 | productos = 418 (optimizados 418) | escenarios = 5920 | esc/grupo = 394.7 | esc/categoría = 1973.3 | WPI alcanzable = [0.00, 6.94] % | 10^36.3 combinaciones
+I3: Portafolio completo del reto | T = 6 | C = 10 | G = 22 | productos = 456 (optimizados 455) | escenarios = 6535 | esc/grupo = 297.0 | esc/categoría = 653.5 | WPI alcanzable = [0.00, 7.31] % | 10^46.8 combinaciones
+S5: 5 copias de I3 con perturbación | T = 30 | C = 10 | G = 110 | productos = 2280 (optimizados 2275) | escenarios = 32675 | esc/grupo = 297.0 | esc/categoría = 3267.5 | WPI alcanzable = [0.00, 7.81] % | 10^233.8 combinaciones
+S10: 10 copias de I3 con perturbación | T = 60 | C = 10 | G = 220 | productos = 4560 (optimizados 4550) | escenarios = 65350 | esc/grupo = 297.0 | esc/categoría = 6535.0 | WPI alcanzable = [0.00, 7.76] % | 10^467.7 combinaciones
+S20: 20 copias de I3 con perturbación | T = 120 | C = 10 | G = 440 | productos = 9120 (optimizados 9100) | escenarios = 130700 | esc/grupo = 297.0 | esc/categoría = 13070.0 | WPI alcanzable = [0.00, 7.74] % | 10^935.4 combinaciones
+S50: 50 copias de I3 con perturbación | T = 300 | C = 10 | G = 1100 | productos = 22800 (optimizados 22750) | escenarios = 326750 | esc/grupo = 297.0 | esc/categoría = 32675.0 | WPI alcanzable = [0.00, 7.78] % | 10^2338.5 combinaciones
+SKU únicos en el portafolio: 182 | pares territorio-SKU: 456
+
+==========================================================================================
+E1. MODELO EXACTO (HiGHS, tolerancia relativa 1e-9, límite 300 s)
+==========================================================================================
+I1 W = 0 %: Optimal | R = 235.94 M (+0.67 %) | WPI = 1.00 % | V -1.23 % | cota = 235.94 M | gap = 0.0e+00 % | nodos = 1 | t = 0.06 s | grupos con cambio = 3/7 | SKU afectados = 6/37
+I1 W = 1 %: Optimal | R = 236.54 M (+0.93 %) | WPI = 2.00 % | V -1.74 % | cota = 236.54 M | gap = 0.0e+00 % | nodos = 0 | t = 0.07 s | grupos con cambio = 3/7 | SKU afectados = 7/37
+I1 W = 2 %: Optimal | R = 236.73 M (+1.01 %) | WPI = 2.66 % | V -2.08 % | cota = 236.73 M | gap = 0.0e+00 % | nodos = 1 | t = 0.03 s | grupos con cambio = 3/7 | SKU afectados = 11/37
+I1 W = 3 %: Optimal | R = 236.57 M (+0.95 %) | WPI = 3.00 % | V -2.37 % | cota = 236.57 M | gap = 0.0e+00 % | nodos = 1 | t = 0.05 s | grupos con cambio = 5/7 | SKU afectados = 13/37
+I1 W = 4 %: Optimal | R = 236.62 M (+0.96 %) | WPI = 4.79 % | V -5.00 % | cota = 236.62 M | gap = 0.0e+00 % | nodos = 1 | t = 0.02 s | grupos con cambio = 3/7 | SKU afectados = 12/37
+I1 W = 5 %: Optimal | R = 236.51 M (+0.92 %) | WPI = 5.01 % | V -5.21 % | cota = 236.51 M | gap = 0.0e+00 % | nodos = 1 | t = 0.02 s | grupos con cambio = 4/7 | SKU afectados = 14/37
+I2 W = 0 %: Optimal | R = 1,267.80 M (+0.96 %) | WPI = 1.00 % | V -0.40 % | cota = 1,267.80 M | gap = 0.0e+00 % | nodos = 1 | t = 1.39 s | grupos con cambio = 9/15 | SKU afectados = 41/418
+I2 W = 1 %: Optimal | R = 1,275.49 M (+1.57 %) | WPI = 2.00 % | V -0.83 % | cota = 1,275.49 M | gap = 0.0e+00 % | nodos = 1 | t = 0.36 s | grupos con cambio = 8/15 | SKU afectados = 76/418
+I2 W = 2 %: Optimal | R = 1,280.02 M (+1.93 %) | WPI = 3.00 % | V -1.43 % | cota = 1,280.02 M | gap = 0.0e+00 % | nodos = 1 | t = 0.42 s | grupos con cambio = 12/15 | SKU afectados = 113/418
+I2 W = 3 %: Optimal | R = 1,283.51 M (+2.21 %) | WPI = 4.00 % | V -2.21 % | cota = 1,283.51 M | gap = 0.0e+00 % | nodos = 3 | t = 0.85 s | grupos con cambio = 14/15 | SKU afectados = 160/418
+I2 W = 4 %: Optimal | R = 1,284.88 M (+2.32 %) | WPI = 4.98 % | V -3.08 % | cota = 1,284.88 M | gap = 0.0e+00 % | nodos = 1 | t = 0.30 s | grupos con cambio = 15/15 | SKU afectados = 200/418
+I2 W = 5 %: Optimal | R = 1,284.88 M (+2.32 %) | WPI = 5.01 % | V -3.10 % | cota = 1,284.88 M | gap = 0.0e+00 % | nodos = 1 | t = 0.34 s | grupos con cambio = 15/15 | SKU afectados = 206/418
+I3 W = 0 %: Optimal | R = 1,504.26 M (+0.95 %) | WPI = 1.00 % | V -0.36 % | cota = 1,504.26 M | gap = 0.0e+00 % | nodos = 1 | t = 5.37 s | grupos con cambio = 10/22 | SKU afectados = 48/455
+I3 W = 1 %: Optimal | R = 1,512.56 M (+1.51 %) | WPI = 2.00 % | V -0.85 % | cota = 1,512.56 M | gap = 0.0e+00 % | nodos = 0 | t = 0.37 s | grupos con cambio = 17/22 | SKU afectados = 110/455
+I3 W = 2 %: Optimal | R = 1,517.38 M (+1.83 %) | WPI = 3.00 % | V -1.52 % | cota = 1,517.38 M | gap = 0.0e+00 % | nodos = 11 | t = 1.71 s | grupos con cambio = 16/22 | SKU afectados = 130/455
+I3 W = 3 %: Optimal | R = 1,520.80 M (+2.06 %) | WPI = 4.00 % | V -2.46 % | cota = 1,520.80 M | gap = 0.0e+00 % | nodos = 1 | t = 0.60 s | grupos con cambio = 18/22 | SKU afectados = 182/455
+I3 W = 4 %: Optimal | R = 1,521.62 M (+2.12 %) | WPI = 4.61 % | V -2.89 % | cota = 1,521.62 M | gap = 0.0e+00 % | nodos = 1 | t = 0.32 s | grupos con cambio = 18/22 | SKU afectados = 211/455
+I3 W = 5 %: Optimal | R = 1,521.47 M (+2.11 %) | WPI = 5.00 % | V -3.48 % | cota = 1,521.47 M | gap = 0.0e+00 % | nodos = 1 | t = 0.30 s | grupos con cambio = 18/22 | SKU afectados = 233/455
+
+==========================================================================================
+E2. ALGORITMOS GENÉTICOS (30 corridas por instancia y WPI, semillas 0–29, población 100, 300 generaciones)
+==========================================================================================
+I1 W = 0 % | base      | factibles 30/30 | mejor 235.94 | peor 235.90 | media 235.91 | mediana 235.90 | sd 0.016 M | CV 0.0069 % | gap medio 0.010 % | t medio 0.70 s (mín 0.66) | WPI medio 0.97 %
+I1 W = 0 % | propuesto | factibles 30/30 | mejor 235.94 | peor 235.94 | media 235.94 | mediana 235.94 | sd 0.000 M | CV 0.0000 % | gap medio 0.000 % | t medio 1.33 s (mín 1.26) | WPI medio 1.00 %
+I1 W = 1 % | base      | factibles 30/30 | mejor 236.53 | peor 236.50 | media 236.53 | mediana 236.53 | sd 0.007 M | CV 0.0030 % | gap medio 0.006 % | t medio 0.71 s (mín 0.67) | WPI medio 1.99 %
+I1 W = 1 % | propuesto | factibles 30/30 | mejor 236.54 | peor 236.53 | media 236.53 | mediana 236.53 | sd 0.006 M | CV 0.0025 % | gap medio 0.003 % | t medio 1.26 s (mín 1.17) | WPI medio 1.99 %
+I1 W = 2 % | base      | factibles 30/30 | mejor 236.73 | peor 236.73 | media 236.73 | mediana 236.73 | sd 0.000 M | CV 0.0000 % | gap medio 0.000 % | t medio 0.71 s (mín 0.68) | WPI medio 2.66 %
+I1 W = 2 % | propuesto | factibles 30/30 | mejor 236.73 | peor 236.73 | media 236.73 | mediana 236.73 | sd 0.000 M | CV 0.0000 % | gap medio 0.000 % | t medio 1.01 s (mín 0.95) | WPI medio 2.66 %
+I1 W = 3 % | base      | factibles 30/30 | mejor 236.57 | peor 236.47 | media 236.53 | mediana 236.57 | sd 0.052 M | CV 0.0218 % | gap medio 0.017 % | t medio 0.71 s (mín 0.67) | WPI medio 3.01 %
+I1 W = 3 % | propuesto | factibles 30/30 | mejor 236.57 | peor 236.57 | media 236.57 | mediana 236.57 | sd 0.000 M | CV 0.0000 % | gap medio 0.000 % | t medio 1.15 s (mín 1.10) | WPI medio 3.00 %
+I1 W = 4 % | base      | factibles 30/30 | mejor 236.62 | peor 236.62 | media 236.62 | mediana 236.62 | sd 0.000 M | CV 0.0000 % | gap medio 0.000 % | t medio 0.70 s (mín 0.67) | WPI medio 4.79 %
+I1 W = 4 % | propuesto | factibles 30/30 | mejor 236.62 | peor 236.62 | media 236.62 | mediana 236.62 | sd 0.000 M | CV 0.0000 % | gap medio 0.000 % | t medio 1.16 s (mín 1.08) | WPI medio 4.79 %
+I1 W = 5 % | base      | factibles 30/30 | mejor 236.51 | peor 236.43 | media 236.51 | mediana 236.51 | sd 0.022 M | CV 0.0092 % | gap medio 0.002 % | t medio 0.71 s (mín 0.68) | WPI medio 5.01 %
+I1 W = 5 % | propuesto | factibles 30/30 | mejor 236.51 | peor 236.51 | media 236.51 | mediana 236.51 | sd 0.000 M | CV 0.0000 % | gap medio 0.000 % | t medio 1.15 s (mín 1.09) | WPI medio 5.01 %
+I2 W = 0 % | base      | factibles 3/30 | mejor 1,263.85 | peor 1,262.79 | media 1,263.28 | mediana 1,263.20 | sd 0.534 M | CV 0.0423 % | gap medio 0.356 % | t medio 0.72 s (mín 0.68) | WPI medio 0.99 %
+I2 W = 0 % | propuesto | factibles 30/30 | mejor 1,267.79 | peor 1,267.40 | media 1,267.69 | mediana 1,267.75 | sd 0.108 M | CV 0.0085 % | gap medio 0.008 % | t medio 2.22 s (mín 2.04) | WPI medio 1.00 %
+I2 W = 1 % | base      | factibles 30/30 | mejor 1,275.34 | peor 1,274.75 | media 1,275.12 | mediana 1,275.12 | sd 0.121 M | CV 0.0095 % | gap medio 0.029 % | t medio 0.71 s (mín 0.68) | WPI medio 2.00 %
+I2 W = 1 % | propuesto | factibles 30/30 | mejor 1,275.48 | peor 1,275.22 | media 1,275.38 | mediana 1,275.38 | sd 0.063 M | CV 0.0049 % | gap medio 0.009 % | t medio 1.98 s (mín 1.79) | WPI medio 2.00 %
+I2 W = 2 % | base      | factibles 30/30 | mejor 1,279.88 | peor 1,279.35 | media 1,279.61 | mediana 1,279.61 | sd 0.127 M | CV 0.0099 % | gap medio 0.032 % | t medio 0.72 s (mín 0.68) | WPI medio 3.00 %
+I2 W = 2 % | propuesto | factibles 30/30 | mejor 1,280.00 | peor 1,279.77 | media 1,279.88 | mediana 1,279.87 | sd 0.071 M | CV 0.0055 % | gap medio 0.011 % | t medio 1.82 s (mín 1.64) | WPI medio 3.00 %
+I2 W = 3 % | base      | factibles 30/30 | mejor 1,283.46 | peor 1,282.38 | media 1,282.98 | mediana 1,283.05 | sd 0.265 M | CV 0.0207 % | gap medio 0.041 % | t medio 0.71 s (mín 0.68) | WPI medio 4.00 %
+I2 W = 3 % | propuesto | factibles 30/30 | mejor 1,283.51 | peor 1,282.49 | media 1,283.31 | mediana 1,283.40 | sd 0.282 M | CV 0.0220 % | gap medio 0.016 % | t medio 1.68 s (mín 1.44) | WPI medio 4.00 %
+I2 W = 4 % | base      | factibles 30/30 | mejor 1,284.88 | peor 1,283.97 | media 1,284.74 | mediana 1,284.87 | sd 0.275 M | CV 0.0214 % | gap medio 0.011 % | t medio 0.71 s (mín 0.69) | WPI medio 4.92 %
+I2 W = 4 % | propuesto | factibles 30/30 | mejor 1,284.88 | peor 1,284.88 | media 1,284.88 | mediana 1,284.88 | sd 0.000 M | CV 0.0000 % | gap medio 0.000 % | t medio 0.99 s (mín 0.92) | WPI medio 4.98 %
+I2 W = 5 % | base      | factibles 30/30 | mejor 1,284.87 | peor 1,281.98 | media 1,283.30 | mediana 1,282.66 | sd 0.996 M | CV 0.0776 % | gap medio 0.123 % | t medio 0.73 s (mín 0.70) | WPI medio 5.23 %
+I2 W = 5 % | propuesto | factibles 30/30 | mejor 1,284.88 | peor 1,284.47 | media 1,284.86 | mediana 1,284.88 | sd 0.073 M | CV 0.0057 % | gap medio 0.001 % | t medio 1.66 s (mín 1.13) | WPI medio 5.01 %
+I3 W = 0 % | base      | factibles 0/30 | mejor nan | peor nan | media nan | mediana nan | sd nan M | CV nan % | gap medio nan % | t medio 0.72 s (mín 0.69) | WPI medio nan %
+I3 W = 0 % | propuesto | factibles 30/30 | mejor 1,504.20 | peor 1,503.78 | media 1,504.03 | mediana 1,504.06 | sd 0.124 M | CV 0.0083 % | gap medio 0.016 % | t medio 2.54 s (mín 2.25) | WPI medio 1.00 %
+I3 W = 1 % | base      | factibles 30/30 | mejor 1,512.29 | peor 1,511.63 | media 1,511.93 | mediana 1,511.92 | sd 0.198 M | CV 0.0131 % | gap medio 0.042 % | t medio 0.62 s (mín 0.59) | WPI medio 2.00 %
+I3 W = 1 % | propuesto | factibles 30/30 | mejor 1,512.56 | peor 1,512.11 | media 1,512.36 | mediana 1,512.37 | sd 0.126 M | CV 0.0083 % | gap medio 0.013 % | t medio 2.05 s (mín 1.90) | WPI medio 2.00 %
+I3 W = 2 % | base      | factibles 30/30 | mejor 1,517.10 | peor 1,516.45 | media 1,516.84 | mediana 1,516.83 | sd 0.139 M | CV 0.0092 % | gap medio 0.035 % | t medio 0.66 s (mín 0.60) | WPI medio 3.00 %
+I3 W = 2 % | propuesto | factibles 30/30 | mejor 1,517.36 | peor 1,516.91 | media 1,517.17 | mediana 1,517.17 | sd 0.104 M | CV 0.0069 % | gap medio 0.014 % | t medio 1.98 s (mín 1.81) | WPI medio 3.00 %
+I3 W = 3 % | base      | factibles 30/30 | mejor 1,520.77 | peor 1,520.08 | media 1,520.36 | mediana 1,520.36 | sd 0.201 M | CV 0.0132 % | gap medio 0.029 % | t medio 0.62 s (mín 0.59) | WPI medio 4.00 %
+I3 W = 3 % | propuesto | factibles 30/30 | mejor 1,520.79 | peor 1,520.31 | media 1,520.49 | mediana 1,520.50 | sd 0.120 M | CV 0.0079 % | gap medio 0.020 % | t medio 1.76 s (mín 1.25) | WPI medio 4.00 %
+I3 W = 4 % | base      | factibles 30/30 | mejor 1,521.61 | peor 1,520.80 | media 1,521.44 | mediana 1,521.55 | sd 0.253 M | CV 0.0166 % | gap medio 0.011 % | t medio 0.62 s (mín 0.59) | WPI medio 4.54 %
+I3 W = 4 % | propuesto | factibles 30/30 | mejor 1,521.62 | peor 1,521.62 | media 1,521.62 | mediana 1,521.62 | sd 0.000 M | CV 0.0000 % | gap medio -0.000 % | t medio 0.83 s (mín 0.79) | WPI medio 4.61 %
+I3 W = 5 % | base      | factibles 30/30 | mejor 1,521.40 | peor 1,512.64 | media 1,519.13 | mediana 1,520.36 | sd 2.997 M | CV 0.1973 % | gap medio 0.154 % | t medio 0.63 s (mín 0.59) | WPI medio 5.10 %
+I3 W = 5 % | propuesto | factibles 30/30 | mejor 1,521.47 | peor 1,521.09 | media 1,521.42 | mediana 1,521.47 | sd 0.117 M | CV 0.0077 % | gap medio 0.003 % | t medio 1.72 s (mín 1.04) | WPI medio 5.01 %
+
+Prueba de Mann-Whitney (Revenue propuesto > base):
+I1 W = 0 %: p = 1.76e-10 | corridas del propuesto que igualan el óptimo = 30
+I1 W = 1 %: p = 7.51e-06 | corridas del propuesto que igualan el óptimo = 11
+I1 W = 2 %: p = 1.00e+00 | corridas del propuesto que igualan el óptimo = 30
+I1 W = 3 %: p = 6.76e-05 | corridas del propuesto que igualan el óptimo = 30
+I1 W = 4 %: p = 1.00e+00 | corridas del propuesto que igualan el óptimo = 30
+I1 W = 5 %: p = 8.04e-02 | corridas del propuesto que igualan el óptimo = 30
+I2 W = 0 %: p = 2.65e-03 | corridas del propuesto que igualan el óptimo = 0
+I2 W = 1 %: p = 9.78e-11 | corridas del propuesto que igualan el óptimo = 0
+I2 W = 2 %: p = 3.36e-10 | corridas del propuesto que igualan el óptimo = 0
+I2 W = 3 %: p = 3.79e-07 | corridas del propuesto que igualan el óptimo = 2
+I2 W = 4 %: p = 6.06e-13 | corridas del propuesto que igualan el óptimo = 30
+I2 W = 5 %: p = 8.54e-12 | corridas del propuesto que igualan el óptimo = 20
+I3 W = 0 %: no comparable (una variante sin corridas factibles) | corridas del propuesto que igualan el óptimo = 0
+I3 W = 1 %: p = 2.10e-10 | corridas del propuesto que igualan el óptimo = 0
+I3 W = 2 %: p = 1.44e-10 | corridas del propuesto que igualan el óptimo = 0
+I3 W = 3 %: p = 5.61e-03 | corridas del propuesto que igualan el óptimo = 0
+I3 W = 4 %: p = 6.06e-13 | corridas del propuesto que igualan el óptimo = 30
+I3 W = 5 %: p = 1.95e-11 | corridas del propuesto que igualan el óptimo = 13
+
+==========================================================================================
+E3. MONTE CARLO (1,000 réplicas, λ_g ~ N(1, 0.3), semilla 2026, números aleatorios comunes)
+==========================================================================================
+W = 0 % | Exacto                | WPI 1.00 % | E[R] = 1,504.27 M (IC95 1,504.26–1,504.28) | sd 0.15 | mín 1,503.8 | máx 1,504.8 | P5 1,504.0 | CVaR5 1,504.0 | P(R<base) 0.000 | P(pérdida V > 3 %) 0.000
+W = 0 % | AG propuesto (mejor)  | WPI 1.00 % | E[R] = 1,504.21 M (IC95 1,504.20–1,504.22) | sd 0.15 | mín 1,503.7 | máx 1,504.7 | P5 1,504.0 | CVaR5 1,503.9 | P(R<base) 0.000 | P(pérdida V > 3 %) 0.000
+W = 1 % | Exacto                | WPI 2.00 % | E[R] = 1,512.57 M (IC95 1,512.51–1,512.63) | sd 0.96 | mín 1,509.5 | máx 1,515.3 | P5 1,511.0 | CVaR5 1,510.6 | P(R<base) 0.000 | P(pérdida V > 3 %) 0.000
+W = 1 % | AG propuesto (mejor)  | WPI 2.00 % | E[R] = 1,512.57 M (IC95 1,512.51–1,512.63) | sd 0.96 | mín 1,509.6 | máx 1,515.3 | P5 1,511.0 | CVaR5 1,510.6 | P(R<base) 0.000 | P(pérdida V > 3 %) 0.000
+W = 1 % | AG base (mejor)       | WPI 2.00 % | E[R] = 1,512.29 M (IC95 1,512.23–1,512.34) | sd 0.90 | mín 1,509.4 | máx 1,515.4 | P5 1,510.8 | CVaR5 1,510.5 | P(R<base) 0.000 | P(pérdida V > 3 %) 0.000
+W = 2 % | Exacto                | WPI 3.00 % | E[R] = 1,517.41 M (IC95 1,517.27–1,517.56) | sd 2.35 | mín 1,510.2 | máx 1,524.9 | P5 1,513.5 | CVaR5 1,512.3 | P(R<base) 0.000 | P(pérdida V > 3 %) 0.000
+W = 2 % | AG propuesto (mejor)  | WPI 3.00 % | E[R] = 1,517.40 M (IC95 1,517.25–1,517.54) | sd 2.40 | mín 1,509.5 | máx 1,524.9 | P5 1,513.4 | CVaR5 1,512.3 | P(R<base) 0.000 | P(pérdida V > 3 %) 0.000
+W = 2 % | AG base (mejor)       | WPI 2.99 % | E[R] = 1,517.13 M (IC95 1,517.00–1,517.26) | sd 2.09 | mín 1,510.7 | máx 1,524.1 | P5 1,513.7 | CVaR5 1,512.7 | P(R<base) 0.000 | P(pérdida V > 3 %) 0.000
+W = 3 % | Exacto                | WPI 4.00 % | E[R] = 1,520.85 M (IC95 1,520.62–1,521.09) | sd 3.81 | mín 1,508.9 | máx 1,532.1 | P5 1,514.4 | CVaR5 1,512.5 | P(R<base) 0.000 | P(pérdida V > 3 %) 0.050
+W = 3 % | AG propuesto (mejor)  | WPI 4.00 % | E[R] = 1,520.85 M (IC95 1,520.62–1,521.09) | sd 3.81 | mín 1,508.9 | máx 1,532.1 | P5 1,514.5 | CVaR5 1,512.5 | P(R<base) 0.000 | P(pérdida V > 3 %) 0.050
+W = 3 % | AG base (mejor)       | WPI 4.00 % | E[R] = 1,520.82 M (IC95 1,520.59–1,521.06) | sd 3.81 | mín 1,509.0 | máx 1,532.0 | P5 1,514.4 | CVaR5 1,512.5 | P(R<base) 0.000 | P(pérdida V > 3 %) 0.051
+W = 4 % | Exacto                | WPI 4.61 % | E[R] = 1,521.65 M (IC95 1,521.33–1,521.97) | sd 5.15 | mín 1,505.1 | máx 1,536.7 | P5 1,513.1 | CVaR5 1,510.3 | P(R<base) 0.000 | P(pérdida V > 3 %) 0.369
+W = 4 % | AG propuesto (mejor)  | WPI 4.61 % | E[R] = 1,521.65 M (IC95 1,521.33–1,521.97) | sd 5.15 | mín 1,505.1 | máx 1,536.7 | P5 1,513.1 | CVaR5 1,510.3 | P(R<base) 0.000 | P(pérdida V > 3 %) 0.369
+W = 4 % | AG base (mejor)       | WPI 4.61 % | E[R] = 1,521.64 M (IC95 1,521.33–1,521.96) | sd 5.15 | mín 1,505.1 | máx 1,536.7 | P5 1,513.1 | CVaR5 1,510.3 | P(R<base) 0.000 | P(pérdida V > 3 %) 0.369
+W = 5 % | Exacto                | WPI 5.00 % | E[R] = 1,521.53 M (IC95 1,521.19–1,521.87) | sd 5.47 | mín 1,504.8 | máx 1,539.5 | P5 1,512.3 | CVaR5 1,509.6 | P(R<base) 0.000 | P(pérdida V > 3 %) 0.857
+W = 5 % | AG propuesto (mejor)  | WPI 5.00 % | E[R] = 1,521.53 M (IC95 1,521.19–1,521.87) | sd 5.47 | mín 1,504.8 | máx 1,539.5 | P5 1,512.3 | CVaR5 1,509.6 | P(R<base) 0.000 | P(pérdida V > 3 %) 0.857
+W = 5 % | AG base (mejor)       | WPI 5.00 % | E[R] = 1,521.46 M (IC95 1,521.12–1,521.80) | sd 5.47 | mín 1,504.6 | máx 1,539.4 | P5 1,512.2 | CVaR5 1,509.6 | P(R<base) 0.000 | P(pérdida V > 3 %) 0.858
+  réplicas =   100: E[R] = 1,521.213 M | semiancho IC95 = 0.788 M
+  réplicas =   250: E[R] = 1,520.602 M | semiancho IC95 = 0.497 M
+  réplicas =   500: E[R] = 1,520.953 M | semiancho IC95 = 0.343 M
+  réplicas =  1000: E[R] = 1,520.855 M | semiancho IC95 = 0.236 M
+  contraste con 10,000 réplicas independientes: E[R] = 1,520.850 M | sd = 3.818 M | P5 = 1,514.51 M
+  sensibilidad a σ (solución final, 1,000 réplicas):
+    σ = 0.1: E[R] = 1,520.82 M | sd = 1.27 M | P5 = 1,518.7 M | P(R<base) = 0.000
+    σ = 0.3: E[R] = 1,520.85 M | sd = 3.81 M | P5 = 1,514.4 M | P(R<base) = 0.000
+    σ = 0.5: E[R] = 1,520.89 M | sd = 6.35 M | P5 = 1,510.2 M | P(R<base) = 0.000
+    σ = 0.8: E[R] = 1,520.95 M | sd = 10.16 M | P5 = 1,503.9 M | P(R<base) = 0.001
+
+==========================================================================================
+E4. ANÁLISIS DE FACTIBILIDAD DEL WPI (I3, ventana [W, W + 1])
+==========================================================================================
+W =    1 % (bajo            ) | R* = 1,512.56 M (+1.51 %) | E[R] = 1,512.57 M | WPI = 2.00 % | t exacto = 0.43 s | nodos = 0 | P(aleatorio factible) = 1.49e-01 | ~10^45.9 combinaciones factibles | AG factible: base 100 %, propuesto 100 % (10 corridas)
+W =    3 % (medio           ) | R* = 1,520.80 M (+2.06 %) | E[R] = 1,520.85 M | WPI = 4.00 % | t exacto = 0.54 s | nodos = 1 | P(aleatorio factible) = 1.58e-01 | ~10^46.0 combinaciones factibles | AG factible: base 100 %, propuesto 100 % (10 corridas)
+W =    5 % (alto            ) | R* = 1,521.47 M (+2.11 %) | E[R] = 1,521.53 M | WPI = 5.00 % | t exacto = 0.27 s | nodos = 1 | P(aleatorio factible) = 1.35e-05 | ~10^41.9 combinaciones factibles | AG factible: base 100 %, propuesto 100 % (10 corridas)
+W =    6 % (alto            ) | R* = 1,517.66 M (+1.85 %) | E[R] = 1,517.77 M | WPI = 6.00 % | t exacto = 0.36 s | nodos = 1 | P(aleatorio factible) = 4.34e-10 | ~10^37.4 combinaciones factibles | AG factible: base 0 %, propuesto 100 % (10 corridas)
+W =  6.5 % (cerca del límite) | R* = 1,514.26 M (+1.62 %) | E[R] = 1,514.36 M | WPI = 6.50 % | t exacto = 0.28 s | nodos = 1 | P(aleatorio factible) = 7.09e-14 | ~10^33.6 combinaciones factibles | AG factible: base 0 %, propuesto 100 % (10 corridas)
+W =  7.0 % (cerca del límite) | R* = 1,505.63 M (+1.04 %) | E[R] = 1,505.69 M | WPI = 7.00 % | t exacto = 1.32 s | nodos = 3 | P(aleatorio factible) = 4.44e-22 | ~10^25.4 combinaciones factibles | AG factible: base 0 %, propuesto 100 % (10 corridas)
+W = 7.25 % (cerca del límite) | R* = 1,502.53 M (+0.83 %) | E[R] = 1,502.59 M | WPI = 7.25 % | t exacto = 0.28 s | nodos = 1 | P(aleatorio factible) = 1.08e-33 | ~10^13.8 combinaciones factibles | AG factible: base 0 %, propuesto 100 % (10 corridas)
+W =  7.5 % (infactible      ) | INFACTIBLE | WPI alcanzable más cercano = 7.31 % (faltan 0.19 pp) | t exacto = 0.26 s | nodos = 1 | P(aleatorio factible) = 0.00e+00 | ~10^-inf combinaciones factibles | AG factible: base 0 %, propuesto 0 % (10 corridas)
+W =  8.0 % (infactible      ) | INFACTIBLE | WPI alcanzable más cercano = 7.31 % (faltan 0.69 pp) | t exacto = 0.26 s | nodos = 1 | P(aleatorio factible) = 0.00e+00 | ~10^-inf combinaciones factibles | AG factible: base 0 %, propuesto 0 % (10 corridas)
+
+==========================================================================================
+E5. ESCALABILIDAD (exacto: W = 0–5; AG propuesto: W = 3)
+==========================================================================================
+I1: G = 7 | n = 615 | 10^10 | exacto t medio = 0.03 s (máx 0.06) óptimos = True | AG propuesto t = 1.2 s, gap = 0.000 %, factible 100 % | AG base t = 0.7 s, gap = 0.017 %, factible 100 %
+I2: G = 15 | n = 5,920 | 10^36 | exacto t medio = 0.55 s (máx 1.26) óptimos = True | AG propuesto t = 1.7 s, gap = 0.016 %, factible 100 % | AG base t = 0.7 s, gap = 0.041 %, factible 100 %
+I3: G = 22 | n = 6,535 | 10^47 | exacto t medio = 1.12 s (máx 3.71) óptimos = True | AG propuesto t = 1.8 s, gap = 0.020 %, factible 100 % | AG base t = 0.6 s, gap = 0.029 %, factible 100 %
+S5: G = 110 | n = 32,675 | 10^234 | exacto t medio = 2.21 s (máx 4.48) óptimos = True | AG propuesto t = 1.7 s, gap = 0.037 %, factible 100 % | AG base t = 0.7 s, gap = 0.171 %, factible 100 %
+S10: G = 220 | n = 65,350 | 10^468 | exacto t medio = 10.22 s (máx 34.04) óptimos = True | AG propuesto t = 1.3 s, gap = 0.053 %, factible 100 % | AG base t = 0.6 s, gap = 0.238 %, factible 100 %
+S20: G = 440 | n = 130,700 | 10^935 | exacto t medio = 25.41 s (máx 58.35) óptimos = True | AG propuesto t = 2.0 s, gap = 0.053 %, factible 100 % | AG base t = 0.6 s, gap = 0.356 %, factible 100 %
+S50: G = 1100 | n = 326,750 | 10^2338 | exacto t medio = 357.31 s (máx 1853.23) óptimos = False | AG propuesto t = 8.1 s, gap = 0.062 %, factible 100 % | AG base t = 1.0 s, gap = 0.587 %, factible 100 %
+
+==========================================================================================
+E6. SOLUCIÓN FINAL (I3, WPI objetivo 3 %, ventana [3, 4] %)
+==========================================================================================
+territorio categoria  escenario  precio_base  precio_rec  cambio_precio  aporte_wpi  R_base   R_rec    dR     V_base      V_rec     dV     E_R  skus  skus_cambian
+    TERR_A     CAT_A        451      115.037     120.992          5.176       0.621 178.643 184.283 5.639 1552920.96 1509203.18 -2.815 184.376    37            26
+    TERR_A     CAT_B        154      124.201     126.577          1.913       0.018  13.971  14.028 0.057  112489.32  110932.92 -1.384  14.025    49            14
+    TERR_A     CAT_C         44      150.768     170.793         13.282       0.054   6.057   6.240 0.183   40177.21   36182.97 -9.942   6.241     3             3
+    TERR_B     CAT_A        641      126.006     130.339          3.439       1.168 506.157 512.445 6.288 4016918.89 3905730.58 -2.768 512.439    36            22
+    TERR_B     CAT_B        582      130.241     134.140          2.993       0.094  46.648  46.836 0.188  358168.36  346912.81 -3.143  46.850    50            14
+    TERR_B     CAT_C        111      187.863     203.288          8.211       0.141  25.585  26.423 0.838  136191.50  128673.53 -5.520  26.419     6             2
+    TERR_C     CAT_A        420      116.661     122.065          4.632       0.642 206.560 214.349 7.790 1770592.74 1755286.96 -0.864 214.335    32            25
+    TERR_C     CAT_B         78      128.809     129.070          0.203       0.002  17.832  17.836 0.005  138434.45  138166.10 -0.194  17.836    43             9
+    TERR_C     CAT_C         87      165.410     181.074          9.470       0.039   6.170   6.281 0.110   37303.93   34599.76 -7.249   6.279     4             3
+    TERR_D     CAT_A        436      109.931     115.213          4.805       0.422 130.948 134.997 4.049 1191187.84 1155606.28 -2.987 134.991    30            23
+    TERR_D     CAT_B          1      119.443     119.448          0.005       0.000  11.239  11.239 0.000   94096.74   94095.41 -0.001  11.239    46             1
+    TERR_D     CAT_C         49      168.208     189.360         12.574       0.034   4.056   4.247 0.190   24114.32   22276.13 -7.623   4.249     3             3
+    TERR_E     CAT_A        388      117.646     125.178          6.403       0.389  90.569  93.607 3.038  769842.54  738431.52 -4.080  93.588    31            24
+    TERR_E     CAT_B         28      123.738     124.388          0.525       0.003   9.023   9.032 0.009   72924.28   72684.00 -0.329   9.032    44             4
+    TERR_E     CAT_C          3      151.431     151.877          0.294       0.000   2.280   2.281 0.001   15058.00   15035.92 -0.147   2.281     4             1
+    TERR_F     CAT_D         61       65.090      66.717          2.500       0.169 100.503 102.112 1.608 1544078.48 1509025.51 -2.270 102.116     6             4
+    TERR_F     CAT_E          0      311.970     311.970          0.000       0.000   0.124   0.124 0.000     396.94     396.94  0.000   0.124     1             0
+    TERR_F     CAT_F          0      344.929     344.929          0.000       0.000   6.359   6.359 0.000   18436.52   18436.52  0.000   6.359     7             0
+    TERR_F     CAT_G          0      171.134     171.134          0.000       0.000  22.432  22.432 0.000  131076.24  131076.24  0.000  22.432     2             0
+    TERR_F     CAT_H        314      194.943     205.972          5.658       0.194  51.216  51.874 0.658  262722.48  252496.17 -3.892  51.872    14             3
+    TERR_F     CAT_I          0      111.097     111.097          0.000       0.000  33.232  33.232 0.000  299127.45  299127.45  0.000  33.232     6             0
+    TERR_F     CAT_J          3      179.504     180.632          0.628       0.009  20.494  20.540 0.046  114168.64  113612.25 -0.487  20.540     2             1
+WPI = 4.000 % | R = 1,520.80 M (+2.06 %) | E[R] = 1,520.85 M | P5 = 1,514.4 M | V = 12,387,989 (-2.46 %) | tiempo del solver = 0.41 s
+Vector de escenarios: [451, 154, 44, 641, 582, 111, 420, 78, 87, 436, 1, 49, 388, 28, 3, 61, 0, 0, 0, 314, 0, 3]
+Transferencias de volumen (VTM, UC) hacia cada categoría generadas por la solución:
+CAT_A   -7507.0
+CAT_B   -4530.0
+CAT_C   -5942.0
+CAT_D   -6989.0
+CAT_E   -2257.0
+CAT_F       0.0
+CAT_G   -1222.0
+CAT_H   -1044.0
+CAT_I   -3019.0
+CAT_J    -309.0
+Grupos sin cambio de precio: 4 (TERR_F–CAT_E, TERR_F–CAT_F, TERR_F–CAT_G, TERR_F–CAT_I) | SKU con precio distinto al base: 182 de 456 pares territorio-SKU | SKU nunca optimizados en el portafolio: 1
+
+Figuras guardadas en /Users/alanrobles/Documents/ALAN/TEC/Semestre 5/MA2004B/Reto/resultados/etapa3

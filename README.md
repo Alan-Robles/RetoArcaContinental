@@ -29,6 +29,8 @@ Reto/
     02_value_share_multiobjetivo.ipynb       versión notebook del anterior
     vsmo.py                                  módulo de modelos/algoritmos que usa 02_
     riesgo_p5_cvar/03a…03d_*.py              Secc. 3.6, criterios P5 y CVaR (Tabla 7b)
+  etapa3/03_experimentacion.py             Etapa 3 (reporte final): instancias, exacto, 30 corridas de AG, Monte Carlo,
+                                           factibilidad del WPI, escalabilidad y solución final (Tablas 3–17, Figs. 1–7)
   resultados/                              salidas generadas; soluciones_finales.csv = vectores e indicadores por propuesta y WPI
   reportes/                                PDFs de las entregas (Etapa_2.pdf es la versión final) y descripción del reto
   app/                                     entregable web (Vercel): simulador interactivo; ver app/LEEME.md
@@ -63,6 +65,7 @@ python etapa2/02_value_share_multiobjetivo.py              # ~1 h (usa --rapido 
 python etapa2/riesgo_p5_cvar/03a_preparar_escenarios.py
 for W in 0 1 2 3 4 5; do python etapa2/riesgo_p5_cvar/03c_barrido_lagrangiano.py $W; done   # ~30 min
 python etapa2/riesgo_p5_cvar/03d_validacion_montecarlo.py
+python etapa3/03_experimentacion.py                        # ~40 min (usa --rapido para una prueba de ~5 min)
 ```
 
 `03b_frontera_varianza.py W` es opcional (agrega candidatos); con W = 3 no termina y con W = 5 falla.
