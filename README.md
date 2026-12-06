@@ -1,4 +1,4 @@
-# Reto Arca Continental — Optimización de recomendaciones de precio a nivel portafolio
+# Reto Arca Continental - Optimización de recomendaciones de precio a nivel portafolio
 
 Optimización Estocástica (MA2004B), Tecnológico de Monterrey.
 Equipo: Ignacio Kume Kiyota, Alan Robles Gracia, Pablo Alonso Robles Nava, Landon Treviño.
